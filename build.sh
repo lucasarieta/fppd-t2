@@ -25,8 +25,8 @@ echo "==> Verificando corretude (N=200)..."
 cd "$ROOT"
 
 SEQ=$(./bin/sequencial -n 200)
-PAR1=$(mpirun -np 1 ./bin/paralelo -n 200)
-PAR4=$(mpirun -np 4 ./bin/paralelo -n 200)
+PAR1=$(mpirun --oversubscribe -np 1 ./bin/paralelo -n 200)
+PAR4=$(mpirun --oversubscribe -np 4 ./bin/paralelo -n 200)
 
 echo "seq:  $(echo "$SEQ"  | grep checksum)"
 echo "par1: $(echo "$PAR1" | grep checksum)"
